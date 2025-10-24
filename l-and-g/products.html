@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L&G Systems | Products</title>
+  <link rel="stylesheet" href="navbar.css" />
+  <link rel="stylesheet" href="footer.css" />
+  <style>
+    :root {
+      --primary-dark: #1b2838;
+      --accent: #ffa500;
+      --accent-light: #ffb84d;
+      --bg-light: #f8fafc;
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --text: #1e293b;
+      --text-light: #64748b;
+      --card-bg: #ffffff;
+      --card-hover: #f1f5f9;
+      --border-light: #e2e8f0;
+      --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-large: 0 10px 25px rgba(0, 0, 0, 0.15);
+      --gradient-accent: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-gradient);
+      color: var(--text);
+      font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Animated background elements */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 165, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(27, 40, 56, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(27, 40, 56, 0.95);
+      backdrop-filter: blur(10px);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        display: none;
+      }
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+    }
+
+    .page-header {
+      max-width: 1000px;
+      margin: 4rem auto 3rem auto;
+      padding: 0 1rem;
+      text-align: center;
+      color: var(--primary-dark);
+      position: relative;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: -2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: var(--gradient-accent);
+      border-radius: 2px;
+    }
+
+    .page-header h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .page-header p {
+      font-size: 1.25rem;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+      color: var(--text-light);
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+
+    .products-section {
+      max-width: 1400px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-item {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow-light);
+      border: 1px solid var(--border-light);
+      padding: 0;
+      text-align: left;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      animation: fadeInUp 0.8s ease-out;
+      transform: translateY(0);
+    }
+
+    .product-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-large);
+      border-color: var(--accent);
+    }
+
+    .product-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-accent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .product-item:hover::before {
+      transform: scaleX(1);
+    }
+
+    .product-item:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-large);
+      border-color: var(--accent);
+    }
+
+    .product-image-container {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: var(--card-hover);
+    }
+
+    .product-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transition: all 0.4s ease;
+      padding: 1rem;
+    }
+
+    .product-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .product-content {
+      padding: 1.5rem;
+    }
+
+    .product-item h3 {
+      color: var(--primary-dark);
+      margin: 0 0 1rem 0;
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .product-item p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .product-item.expanded p {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+
+    .product-expand-btn {
+      background: var(--gradient-accent);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-expand-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 165, 0, 0.2);
+    }
+
+    .product-expand-btn.expanded {
+      background: var(--primary-dark);
+    }
+
+    .product-expand-btn.expanded:hover {
+      background: var(--text-light);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--gradient-accent);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .cta {
+      text-align: center;
+      background: var(--card-bg);
+      margin: 4rem auto;
+      max-width: 800px;
+      padding: 3rem 2rem;
+      border-radius: 24px;
+      box-shadow: var(--shadow-medium);
+      border: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-accent);
+    }
+
+    .cta h2 {
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    .cta p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .cta button {
+      background: var(--gradient-accent);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cta button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .cta button:hover::before {
+      left: 100%;
+    }
+
+    .cta button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 165, 0, 0.3);
+    }
+
+    footer {
+      background: var(--primary-dark);
+      color: white;
+      text-align: center;
+      font-size: 0.98rem;
+      padding: 1.2rem 0 0.5rem 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    /* Professional Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle Image Transitions */
+    .product-item img {
+      transition: transform 0.3s ease, filter 0.3s ease;
+      filter: brightness(1);
+    }
+
+    .product-item:hover img {
+      transform: scale(1.02);
+      filter: brightness(1.05);
+    }
+
+    /* Professional Product Badge */
+    .product-badge {
+      transition: all 0.3s ease;
+    }
+
+    .product-badge:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Smooth Scroll Behavior */
+    .products-section {
+      scroll-behavior: smooth;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .products-section {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+      
+      .product-item:hover {
+        transform: translateY(-6px) scale(1.01);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .page-header p {
+        font-size: 1.1rem;
+      }
+
+      .products-section {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin: 3rem auto;
+      }
+
+      .product-item:hover {
+        transform: translateY(-4px) scale(1.01);
+      }
+
+      .cta {
+        margin: 3rem auto;
+        padding: 2.5rem 1.5rem;
+      }
+
+      .cta h2 {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .products-section {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin: 2rem auto;
+        padding: 0 0.5rem;
+      }
+
+      .product-item {
+        max-width: 100%;
+        margin: 0 auto;
+      }
+
+      .product-item:hover {
+        transform: translateY(-3px) scale(1.005);
+      }
+
+      .product-content {
+        padding: 1.2rem;
+      }
+
+      .product-expand-btn {
+        width: 100%;
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+      }
+
+      .cta {
+        margin: 2rem auto;
+        padding: 2rem 1rem;
+      }
+
+      .cta h2 {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      header {
+        padding: 1rem;
+      }
+      
+      .logo {
+        font-size: 1.6rem;
+      }
+      
+      .page-header {
+        margin: 2rem auto;
+        padding: 0 0.5rem;
+      }
+      
+      .page-header h1 {
+        font-size: 2rem;
+      }
+      
+      .page-header p {
+        font-size: 1rem;
+      }
+
+      .products-section {
+        margin: 1.5rem auto;
+        padding: 0 0.25rem;
+      }
+
+      .product-content {
+        padding: 1rem;
+      }
+
+      .product-item h3 {
+        font-size: 1.1rem;
+      }
+
+      .product-item p {
+        font-size: 0.9rem;
+      }
+
+      .product-expand-btn {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.8rem;
+      }
+
+      .cta {
+        margin: 2rem auto;
+        padding: 2rem 1rem;
+      }
+
+      .cta h2 {
+        font-size: 1.5rem;
+      }
+
+      .cta p {
+        font-size: 1rem;
+      }
+
+      .cta button {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+      }
+    }
+
+    /* Extra small screens */
+    @media (max-width: 360px) {
+      .products-section {
+        padding: 0;
+      }
+
+      .product-item {
+        margin: 0 0.5rem;
+      }
+
+      .product-content {
+        padding: 0.8rem;
+      }
+
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* Ultra-wide screens */
+    @media (min-width: 1920px) {
+      .products-section {
+        max-width: 1600px;
+      }
+      
+      .product-item {
+        max-width: 400px;
+      }
+    }
+
+    /* High DPI displays */
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+      .product-item img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar placeholder -->
+  <div id="navbar"></div>
+
+  <section class="page-header">
+    <h1>Our Products</h1>
+    <p>Specialized industrial heaters and temperature control solutions tailored for your manufacturing needs.</p>
+  </section>
+
+
+  <section class="products-section" id="products-section">
+    <!-- Products will be dynamically inserted here -->
+  </section>
+
+  <section class="cta">
+    <h2>Contact Us for Custom Solutions</h2>
+    <p>Discuss your specific heating and temperature control requirements with L and G Systems.</p>
+    <button onclick="window.location='./contact.html'">Get in Touch</button>
+  </section>
+
+  <!-- Footer placeholder -->
+  <div id="footer"></div>
+
+  <script>
+    // Dynamically include navbar and footer HTML
+    function includeHTML(id, file, callback) {
+      fetch(file)
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById(id).innerHTML = html;
+          if (callback) callback();
+        });
+    }
+
+    includeHTML('navbar', 'navbar.html', function() {
+      const burgerBtn = document.getElementById('burgerBtn');
+      const sidebar = document.getElementById('sidebar');
+      const closeSidebar = document.getElementById('closeSidebar');
+      const sidebarOverlay = document.getElementById('sidebarOverlay');
+      burgerBtn.addEventListener('click', () => {
+        sidebar.classList.add('open');
+        sidebarOverlay.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      });
+      closeSidebar.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('show');
+        document.body.style.overflow = '';
+      });
+      sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('show');
+        document.body.style.overflow = '';
+      });
+    });
+
+    includeHTML('footer', 'footer.html');
+
+    // Product data array
+    const products = [
+      {
+        image: 'src/1.png',
+        title: 'Coil & Mica Nozzle Heaters',
+        description: 'Delmac offers high-performance heaters that use a traditional method of heating machine nozzles with mica band nozzle heaters. They are effective even when polymer spillage is a regular feature. Coil heaters are used on injection molding machine nozzles and sprue bushings. These are available with or without built-in thermocouples.'
+      },
+      {
+        image: 'src/2.png',
+        title: 'Hot Runner & Sealed Coil Heaters',
+        description: 'Delmac\'s coil heaters are used in plastic processing industries and for hot runner molds. A wide range of coil heaters are available in different sizes and wattage. They come with cross sections of 3.3 mm × 3.3 mm and 2.2 mm × 4.2 mm. They also have an optional built-in thermocouple for high-resolution temperature measurement.'
+      },
+      {
+        image: 'src/3.png',
+        title: 'Cartridge Heaters',
+        description: 'Cartridge heaters are designed for use where heat is needed in limited spaces, such as in dies, plates, molds, and packaging machinery. They are made in brass, S.S., and incoloy sheathing in plain and D-type with low and high-density wattage.'
+      },
+      {
+        image: 'src/4.png',
+        title: 'Mica Band Heaters',
+        description: 'Mica band heaters are made for proper contact heating on cylindrical surfaces. They are available with M.S., brass, and S.S. sheathing. They can also be made with perforated sheathing for air-cooled applications. Both types can be covered with an insulated jacket to save energy.'
+      },
+      {
+        image: 'src/5.png',
+        title: 'Ceramic Band Heaters',
+        description: 'These are medium to high-temperature heaters. They have built-in ceramic fiber jackets that make them 30% more energy efficient. Ceramic band heaters are flexible, can accommodate holes and cut-outs, and are available in various termination styles.'
+      },
+      {
+        image: 'src/6.png',
+        title: 'Strip/Finned Heaters',
+        description: 'Strip heaters are made with M.S., brass, and S.S. sheathing and are insulated with mica and ceramic. They are used to heat smooth and flat surfaces. For better transmission of heated air, they can be covered with fins. They are used in applications such as forced air ducts, blower units, ovens, and dryers.'
+      },
+      {
+        image: 'src/7.png',
+        title: 'Tubular/Finned Tubular Heaters',
+        description: 'Tubular heaters are made with S.S. 304, S.S. 321, and incoloy sheathing. They are designed to heat air and are covered with M.S. and S.S. fins for air heating applications like forced air ducts, drying ovens, and air conditioning systems.'
+      },
+      {
+        image: 'src/8.png',
+        title: 'Silica Glass/Bobbin/Immersion/Titanium Heaters',
+        description: 'These heaters are made in silica quartz tube, SS 304, SS 316, SS 304, SS 316 Lead Covered, PTFE Coated, and titanium sheathing. They are fitted with flanges and standard BSPP screw-type sockets to heat water, oil, and chemicals. They are available with and without a thermostat pocket.'
+      },
+      {
+        image: 'src/9.png',
+        title: 'Thermocouples',
+        description: 'Delmac Thermocouples are temperature sensors used primarily in furnaces, plastics extrusion, injection molding, thermoforming, blow molding, and blown film applications. They offer good accuracy, a wide temperature range, a relatively fast thermal response, ruggedness, and high reliability.'
+      },
+      {
+        image: 'src/10.png',
+        title: 'Casted Heaters',
+        description: 'Casted heaters are made from cast iron, aluminum, and brass. They consist of a tubular heating element and are used for high-temperature applications to heat dies.'
+      },
+      {
+        image: 'src/11.png',
+        title: 'Ceramic & Short Wave Infrared Heaters',
+        description: 'Infrared heaters are made with ceramic and silica fused quartz tube sheathing. These heaters are specifically designed for applications where fast and radiant heating is needed.'
+      },
+      {
+        image: 'src/12.png',
+        title: 'Porcelain Heaters',
+        description: 'Porcelain heaters are made with high-temperature bearing insulators. The heating elements are partially exposed to the air for better heat transmission. They are mostly used in ovens and tanks where it\'s not possible to easily change the heaters.'
+      },
+      {
+        image: 'src/13.png',
+        title: 'Flexible Mould Heaters',
+        description: 'Flexible heaters are designed for use where heat is needed in limited spaces, such as in dies, molds, and hot runner systems.'
+      },
+      {
+        image: 'src/14.png',
+        title: 'Heating Pad / Heat Tracing Cables / Flexible Heater',
+        description: 'Many products become viscous or freeze when exposed to ambient temperatures. These heaters are used to heat trace piping and equipment to ensure successful storage and transfer of such products.'
+      },
+      {
+        image: 'src/15.png',
+        title: 'Door Heaters / Defrost Heaters',
+        description: 'These heaters are tubular defrosting heaters with SS Tube and Aluminum Tube sheathing and high-grade insulation for better heat transmission. They have a molded silicon seal head on the two terminal ends and lead-out wires to ensure a high level of safety.'
+      },
+      {
+        image: 'src/16.png',
+        title: 'Furnace Heaters',
+        description: 'Furnace heaters are designed for high-temperature furnaces. They offer high efficiency, reliability, and fast heat transfer due to direct air exposure. Radiant heaters, made with S.S. 310 or INCONEL tubes, are used for heat treatment furnaces.'
+      }
+    ];
+
+    function loadProducts() {
+      const container = document.getElementById('products-section');
+      container.innerHTML = '';
+      
+      products.forEach((product, index) => {
+        const item = document.createElement('div');
+        item.className = 'product-item';
+        item.style.animationDelay = `${index * 0.1}s`;
+        
+        // Add product badge for featured items
+        const badge = index < 4 ? '<div class="product-badge">Featured</div>' : '';
+        
+        item.innerHTML = `
+          <div class="product-image-container">
+            <img src="${product.image}" alt="${product.title}" loading="lazy" />
+            ${badge}
+          </div>
+          <div class="product-content">
+            <h3>${product.title}</h3>
+            <p>${product.description}</p>
+            <button class="product-expand-btn" data-expanded="false">Read More</button>
+          </div>
+        `;
+        
+        // Add expand/collapse functionality
+        const expandBtn = item.querySelector('.product-expand-btn');
+        const description = item.querySelector('p');
+        
+        expandBtn.addEventListener('click', (e) => {
+          e.stopPropagation(); // Prevent card click event
+          
+          const isExpanded = expandBtn.getAttribute('data-expanded') === 'true';
+          
+          if (isExpanded) {
+            item.classList.remove('expanded');
+            expandBtn.textContent = 'Read More';
+            expandBtn.setAttribute('data-expanded', 'false');
+            expandBtn.classList.remove('expanded');
+          } else {
+            item.classList.add('expanded');
+            expandBtn.textContent = 'Read Less';
+            expandBtn.setAttribute('data-expanded', 'true');
+            expandBtn.classList.add('expanded');
+          }
+        });
+        
+        // Add click event for product interaction (ripple effect)
+        item.addEventListener('click', (e) => {
+          // Only add ripple if not clicking the expand button
+          if (!e.target.classList.contains('product-expand-btn')) {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(255, 165, 0, 0.3)';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.animation = 'ripple 0.6s linear';
+            ripple.style.left = '50%';
+            ripple.style.top = '50%';
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            ripple.style.marginLeft = '-10px';
+            ripple.style.marginTop = '-10px';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.zIndex = '10';
+            
+            item.style.position = 'relative';
+            item.appendChild(ripple);
+            
+            setTimeout(() => {
+              ripple.remove();
+            }, 600);
+          }
+        });
+        
+        container.appendChild(item);
+      });
+    }
+
+    // Add ripple animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes ripple {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    document.addEventListener('DOMContentLoaded', loadProducts);
+  </script>
+</body>
+</html>
